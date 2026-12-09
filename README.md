@@ -71,12 +71,12 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 <sub>Nine missions, each acting out what the project does, with its own live log. Tap a card to open the live demo or the repository; language, stars and last push update automatically.</sub>
 
-<img src="assets/shelf.svg" alt="More builds: 23 more projects as game cartridges on shelves, coloured by language, with a light on the ones that have a live demo." width="100%"/>
+<img src="assets/shelf.svg" alt="More builds: 26 more projects as game cartridges on shelves, coloured by language, with a light on the ones that have a live demo." width="100%"/>
 
 </div>
 
 <details>
-<summary><b>Open the game library: 23 more builds, with links</b></summary>
+<summary><b>Open the game library: 26 more builds, with links</b></summary>
 
 **Security & AI**
 
@@ -115,6 +115,9 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
+| [**nr-resource-grid**](https://github.com/Kaushik2210/nr-resource-grid) | `Python` | 5G NR slot resource grid visualizer: CORESET/PDCCH, PDSCH DMRS and SS/PBCH placement per TS 38.211, with… |
+| [**ofdm-from-scratch**](https://github.com/Kaushik2210/ofdm-from-scratch) | `Python` | OFDM wireless link from scratch in NumPy: QAM, cyclic prefix, Rayleigh fading, LS/DFT/LMMSE channel… |
 | [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**Veritask**](https://github.com/Kaushik2210/Veritask) · [live](https://kaushik2210.github.io/Veritask/) | `Python` | Intent-aware and behavioural runtime authorization for autonomous AI agents |
 | [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
