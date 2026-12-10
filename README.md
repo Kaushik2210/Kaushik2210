@@ -95,9 +95,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**Overrank**](https://github.com/Kaushik2210/Overrank) · [live](https://overrank.vercel.app) | `TypeScript` | Live house-competition platform for campuses: teams earn points, the leaderboard reacts in real time, faculty… |
 | [**GLYPHFORGE**](https://github.com/Kaushik2210/GLYPHFORGE) · [live](https://glyphforge-web.vercel.app) | `TypeScript` | A GPU-native ASCII art engine for the browser. Converts photos into character grids via perceptual… |
 | [**Research-Visualizer**](https://github.com/Kaushik2210/Research-Visualizer) | `TypeScript` | Research-paper visualiser with rich visual representations, built with Google AI Studio and Gemini 3.0. |
-| [**Celeb-Bomb**](https://github.com/Kaushik2210/Celeb-Bomb) | `TypeScript` | Web app that generates a selfie or image with a celebrity at random, built with Google AI Studio and Gemini… |
-| [**Photo-Video-Editor**](https://github.com/Kaushik2210/Photo-Video-Editor) | `TypeScript` | Web app for editing images and videos, built with Google AI Studio and Gemini 3.0. |
-| [**cybernetics_website**](https://github.com/Kaushik2210/cybernetics_website) | `HTML` | Website for the Cybernetics Association, 2024-25. |
 
 **Learning & practice**
 
@@ -114,8 +111,11 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
+| [**rt-channel-dataset**](https://github.com/Kaushik2210/rt-channel-dataset) | `Python` | Ray-traced radio channel dataset generator (Sionna RT) with a PyTorch loader |
+| [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
+| [**Python_ETE**](https://github.com/Kaushik2210/Python_ETE) | `Python` | Student Performance Analytics and Management System |
 | [**mcp-doctor**](https://github.com/Kaushik2210/mcp-doctor) | `Python` | Lint an MCP server: prompt-injection patterns, token cost, schema mistakes, and stdout noise that breaks the… |
-| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
 | [**contrib-compass**](https://github.com/Kaushik2210/contrib-compass) | `Python` | Check whether a GitHub issue is really open for you before you start on it (GO / CAUTION / SKIP). |
 | [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
 | [**ldpc-benchmark**](https://github.com/Kaushik2210/ldpc-benchmark) | `Python` | LDPC decoder benchmark: NumPy min-sum vs Sionna, with a slot for pyAerial/cuPHY |
