@@ -98,7 +98,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**Celeb-Bomb**](https://github.com/Kaushik2210/Celeb-Bomb) | `TypeScript` | Web app that generates a selfie or image with a celebrity at random, built with Google AI Studio and Gemini… |
 | [**Photo-Video-Editor**](https://github.com/Kaushik2210/Photo-Video-Editor) | `TypeScript` | Web app for editing images and videos, built with Google AI Studio and Gemini 3.0. |
 | [**cybernetics_website**](https://github.com/Kaushik2210/cybernetics_website) | `HTML` | Website for the Cybernetics Association, 2024-25. |
-| [**website_anime_design**](https://github.com/Kaushik2210/website_anime_design) | `JavaScript` | Fully responsive website featuring a 3D animated anime character with transitions. |
 
 **Learning & practice**
 
@@ -115,6 +114,7 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**mcp-doctor**](https://github.com/Kaushik2210/mcp-doctor) | `Python` | Lint an MCP server: prompt-injection patterns, token cost, schema mistakes, and stdout noise that breaks the… |
 | [**dharapulse**](https://github.com/Kaushik2210/dharapulse) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
 | [**contrib-compass**](https://github.com/Kaushik2210/contrib-compass) | `Python` | Check whether a GitHub issue is really open for you before you start on it (GO / CAUTION / SKIP). |
 | [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
