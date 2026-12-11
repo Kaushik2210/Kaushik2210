@@ -94,7 +94,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 |:--|:--|:--|
 | [**Overrank**](https://github.com/Kaushik2210/Overrank) · [live](https://overrank.vercel.app) | `TypeScript` | Live house-competition platform for campuses: teams earn points, the leaderboard reacts in real time, faculty… |
 | [**GLYPHFORGE**](https://github.com/Kaushik2210/GLYPHFORGE) · [live](https://glyphforge-web.vercel.app) | `TypeScript` | A GPU-native ASCII art engine for the browser. Converts photos into character grids via perceptual… |
-| [**Research-Visualizer**](https://github.com/Kaushik2210/Research-Visualizer) | `TypeScript` | Research-paper visualiser with rich visual representations, built with Google AI Studio and Gemini 3.0. |
 
 **Learning & practice**
 
@@ -111,8 +110,10 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
-| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
+| [**coverage-planner**](https://github.com/Kaushik2210/coverage-planner) | `Python` | Find radio dead zones with ray tracing and choose rooftops for new base stations |
 | [**rt-channel-dataset**](https://github.com/Kaushik2210/rt-channel-dataset) | `Python` | Ray-traced radio channel dataset generator (Sionna RT) with a PyTorch loader |
+| [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
+| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
 | [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
 | [**Python_ETE**](https://github.com/Kaushik2210/Python_ETE) | `Python` | Student Performance Analytics and Management System |
 | [**mcp-doctor**](https://github.com/Kaushik2210/mcp-doctor) | `Python` | Lint an MCP server: prompt-injection patterns, token cost, schema mistakes, and stdout noise that breaks the… |
@@ -124,7 +125,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**nr-resource-grid**](https://github.com/Kaushik2210/nr-resource-grid) | `Python` | 5G NR slot resource grid visualizer: CORESET/PDCCH, PDSCH DMRS and SS/PBCH placement per TS 38.211, with… |
 | [**ofdm-from-scratch**](https://github.com/Kaushik2210/ofdm-from-scratch) | `Python` | OFDM wireless link from scratch in NumPy: QAM, cyclic prefix, Rayleigh fading, LS/DFT/LMMSE channel… |
 | [**Veritask**](https://github.com/Kaushik2210/Veritask) · [live](https://kaushik2210.github.io/Veritask/) | `Python` | Intent-aware and behavioural runtime authorization for autonomous AI agents |
-| [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
 | [**campus-connectivity-map**](https://github.com/Kaushik2210/campus-connectivity-map) · [live](https://campus-connectivity-map-christ.streamlit.app/) | `Python` | Crowdsourced campus Wi-Fi quality tracker (Streamlit) |
 | [**leetcode-study-studio**](https://github.com/Kaushik2210/leetcode-study-studio) | `JavaScript` | Chrome extension: LeetCode themes plus a learning layer (blind mode, hint ladder, spaced repetition, mistake… |
 
