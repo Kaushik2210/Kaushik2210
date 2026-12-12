@@ -104,24 +104,24 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**Learn Python**](https://github.com/Kaushik2210/Learn_python-) | `Python` | Python course as Jupyter notebooks: explanations, 108 challenge problems, exam prep and projects, from zero… |
 | [**learn-os**](https://github.com/Kaushik2210/learn-os) | `TypeScript` | A gamified, interactive Operating Systems learning platform — from first principles to interview-ready… |
 | [**cp-sysdesign-academy**](https://github.com/Kaushik2210/cp-sysdesign-academy) | `MDX` | Open-source interactive course: competitive programming and system design (static site, runs in the browser) |
-| [**PowerBI-dashboard**](https://github.com/Kaushik2210/PowerBI-dashboard) | `misc` | Power BI dashboard for class attendance reporting. |
 
 **More**
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
+| [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
+| [**gpu-session**](https://github.com/Kaushik2210/gpu-session) | `Python` | Run my CUDA benchmarks on a borrowed NVIDIA GPU: instructions and one script |
 | [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
 | [**coverage-planner**](https://github.com/Kaushik2210/coverage-planner) | `Python` | Find radio dead zones with ray tracing and choose rooftops for new base stations |
 | [**rt-channel-dataset**](https://github.com/Kaushik2210/rt-channel-dataset) | `Python` | Ray-traced radio channel dataset generator (Sionna RT) with a PyTorch loader |
 | [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
-| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
 | [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
 | [**Python_ETE**](https://github.com/Kaushik2210/Python_ETE) | `Python` | Student Performance Analytics and Management System |
 | [**mcp-doctor**](https://github.com/Kaushik2210/mcp-doctor) | `Python` | Lint an MCP server: prompt-injection patterns, token cost, schema mistakes, and stdout noise that breaks the… |
 | [**contrib-compass**](https://github.com/Kaushik2210/contrib-compass) | `Python` | Check whether a GitHub issue is really open for you before you start on it (GO / CAUTION / SKIP). |
 | [**ldpc-benchmark**](https://github.com/Kaushik2210/ldpc-benchmark) | `Python` | LDPC decoder benchmark: NumPy min-sum vs Sionna, with a slot for pyAerial/cuPHY |
 | [**sionna-channel-estimation**](https://github.com/Kaushik2210/sionna-channel-estimation) | `Python` | Classic vs neural channel estimation on a 5G NR uplink, built with Sionna |
-| [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**nr-resource-grid**](https://github.com/Kaushik2210/nr-resource-grid) | `Python` | 5G NR slot resource grid visualizer: CORESET/PDCCH, PDSCH DMRS and SS/PBCH placement per TS 38.211, with… |
 | [**ofdm-from-scratch**](https://github.com/Kaushik2210/ofdm-from-scratch) | `Python` | OFDM wireless link from scratch in NumPy: QAM, cyclic prefix, Rayleigh fading, LS/DFT/LMMSE channel… |
 | [**Veritask**](https://github.com/Kaushik2210/Veritask) · [live](https://kaushik2210.github.io/Veritask/) | `Python` | Intent-aware and behavioural runtime authorization for autonomous AI agents |
