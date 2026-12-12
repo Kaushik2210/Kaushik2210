@@ -110,6 +110,7 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
 | [**coverage-planner**](https://github.com/Kaushik2210/coverage-planner) | `Python` | Find radio dead zones with ray tracing and choose rooftops for new base stations |
 | [**rt-channel-dataset**](https://github.com/Kaushik2210/rt-channel-dataset) | `Python` | Ray-traced radio channel dataset generator (Sionna RT) with a PyTorch loader |
 | [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
@@ -118,7 +119,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**Python_ETE**](https://github.com/Kaushik2210/Python_ETE) | `Python` | Student Performance Analytics and Management System |
 | [**mcp-doctor**](https://github.com/Kaushik2210/mcp-doctor) | `Python` | Lint an MCP server: prompt-injection patterns, token cost, schema mistakes, and stdout noise that breaks the… |
 | [**contrib-compass**](https://github.com/Kaushik2210/contrib-compass) | `Python` | Check whether a GitHub issue is really open for you before you start on it (GO / CAUTION / SKIP). |
-| [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
 | [**ldpc-benchmark**](https://github.com/Kaushik2210/ldpc-benchmark) | `Python` | LDPC decoder benchmark: NumPy min-sum vs Sionna, with a slot for pyAerial/cuPHY |
 | [**sionna-channel-estimation**](https://github.com/Kaushik2210/sionna-channel-estimation) | `Python` | Classic vs neural channel estimation on a 5G NR uplink, built with Sionna |
 | [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
