@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 288" role="img">
-<title>Bengaluru • 6,994 contributions over the past year</title>
+<title>Bengaluru • 7,000 contributions over the past year</title>
 <style>
 .sky { fill:#fff } .ink { fill:#080808 }
 @media (prefers-color-scheme:dark) { .sky { fill:#d8d8d8 } }
@@ -19,7 +19,7 @@
 <circle cx="854" cy="115" r="100" fill="#eb0012"/>
 <path fill="url(#tone)" d="M0 165L1080 90V225H0z"/>
 <g font-family="Arial, Helvetica, sans-serif" font-weight="900" class="ink">
-<text x="19" y="72" font-size="76" letter-spacing="-3">6,994</text>
+<text x="19" y="72" font-size="76" letter-spacing="-3">7,000</text>
 <text x="22" y="105" font-size="24" letter-spacing="1">CONTRIBUTIONS / YEAR</text>
 </g>
 <g transform="translate(0 212)"><title>Week of 2025-12-14: 0</title>
@@ -251,9 +251,9 @@
 <rect width="20" height="110" fill="#c30012"/>
 <rect x="2" y="4" width="15" height="105" fill="url(#windows)" opacity="0.6"/>
 </g>
-<g transform="translate(1060 199)"><title>Week of 2026-12-13: 22</title>
-<rect width="19" height="23" fill="#080808"/>
-<rect x="2" y="4" width="14" height="18" fill="url(#windows)" opacity="0.9"/>
+<g transform="translate(1060 198)"><title>Week of 2026-12-13: 28</title>
+<rect width="19" height="24" fill="#080808"/>
+<rect x="2" y="4" width="14" height="19" fill="url(#windows)" opacity="0.9"/>
 </g>
 <path stroke="black" stroke-width="2" fill="none" d="M0 117Q300 197 576 100T1080 116M0 128Q300 197 576 108T1080 124"/>
 <path d="M0 220H1080V288H0z"/>
