@@ -1,4 +1,4 @@
-"""Render a mounted GitHub portrait and a tear-off contribution record."""
+"""Render a mounted monogram and a tear-off contribution record."""
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -44,18 +44,16 @@ text{font-family:'Segoe UI',Arial,sans-serif;fill:#f5f1e9}
 </style></defs>"""
 
 
-def mounted_photo(uri, x, y, scale):
-    # The original portrait includes the illuminated map above the subject.
-    # Keep some of that setting in the print, and retain the original colours.
+def mounted_mark(x, y, scale):
     return f"""<g transform="translate({x} {y}) scale({scale}) rotate(-3 113 133)">
 <rect x="4" y="7" width="228" height="268" rx="2" fill="#080a0d" opacity=".50"/>
 <rect x="2" y="3" width="228" height="268" rx="2" fill="#111318" opacity=".72"/>
 <rect width="228" height="268" rx="2" fill="url(#mount)" stroke="#ede6d8"/>
-<svg x="10" y="10" width="208" height="219" viewBox="48 85 365 375" preserveAspectRatio="xMidYMid slice">
-  <image width="460" height="460" xlink:href="{uri}"/>
+<svg x="10" y="10" width="208" height="219" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice">
+  {common.MONOGRAM}
 </svg>
 <rect x="10" y="10" width="208" height="219" fill="none" stroke="#27221d" stroke-opacity=".3"/>
-{label(14, 252, "GitHub portrait", 14, "pencil")}
+{label(14, 252, "BLR / 2210", 14, "pencil")}
 <path d="M180 246h32" stroke="#8a8170"/>
 <g transform="translate(164 -12) rotate(14)" fill="none" stroke-linecap="round">
   <path id="wire" d="M2 8v36a6 6 0 0 0 12 0V5a9 9 0 0 0-18 0v34" />
@@ -116,7 +114,7 @@ def activity(x, y, width, days, compact):
     return "".join(parts)
 
 
-def render(login, user, repos, uri, compact):
+def render(login, user, repos, compact):
     days = common.days(user)
     current, best = common.streaks(days)
     commits = user["contributionsCollection"]["totalCommitContributions"]
@@ -148,7 +146,7 @@ def render(login, user, repos, uri, compact):
              f'<rect x="4" y="5" width="{width-8}" height="{height-10}" rx="10" fill="url(#weave)"/>',
              f'<rect x="11" y="12" width="{width-22}" height="{height-24}" rx="6" fill="none" '
              f'stroke="#9a978c" stroke-opacity=".34" stroke-dasharray="3 4"/>',
-             mounted_photo(uri, 34 if compact else 55, 64 if compact else 43, .68 if compact else 1),
+             mounted_mark(34 if compact else 55, 64 if compact else 43, .68 if compact else 1),
              label(x, y-27, "FIELD NOTES", 13, "caps"),
              label(x, y + 26, title, round(name_size, 1), "name"),
              label(x, y + 55, "@" + login, min(17, (width-x-18)*1.52/(len(login)+1)), "meta"),
@@ -172,9 +170,8 @@ def main():
     target = Path(sys.argv[2] if len(sys.argv) > 2 else "assets/dossier.svg")
     user = common.user_graph(login)
     repos = common.repos(login)
-    uri = common.avatar_data_uri(login)
     for compact, path in [(False, target), (True, target.with_name(f"{target.stem}-mobile.svg"))]:
-        path.write_text(render(login, user, repos, uri, compact), encoding="utf-8")
+        path.write_text(render(login, user, repos, compact), encoding="utf-8")
         print(f"Wrote {path}")
 
 

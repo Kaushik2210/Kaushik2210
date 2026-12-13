@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a conference-style photo pass and its playable reverse insert."""
+"""Render a conference-style developer pass and its playable reverse insert."""
 import os
 from pathlib import Path
 import sys
@@ -82,7 +82,7 @@ def lanyard():
     </g>"""
 
 
-def front(login, photo, joined, accent):
+def front(login, joined, accent):
     owner = login.lower() == "kaushik2210"
     name = "Kaushik" if owner else login
     name_size = min(50, 405 / len(name))
@@ -102,8 +102,8 @@ def front(login, photo, joined, accent):
     <path d="M29 77l17 -29h8L37 77zm12 0l17 -29h8L49 77z" fill="{accent}"/>
     <text x="78" y="72" font-size="28" font-weight="700" style="fill:#fff9eb">Builder pass</text>
     <rect x="24" y="111" width="145" height="148" fill="#c7bdab"/>
-    <svg x="25" y="112" width="143" height="146" viewBox="100 183 248 253" preserveAspectRatio="xMidYMid slice">
-      <image width="460" height="460" xlink:href="{photo}"/>
+    <svg x="25" y="112" width="143" height="146" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice">
+      {common.MONOGRAM}
     </svg>
     {focus}
     {text(24, 309, name, round(name_size, 1), "head")}
@@ -148,7 +148,7 @@ def reverse(stats, compact, url):
     return "".join(artwork)
 
 
-def render(login, user, repos, photo, compact=False):
+def render(login, user, repos, compact=False):
     width, height = (410, 718) if compact else (830, 526)
     fx, fy = (51, 86) if compact else (92, 92)
     back_position = "translate(20 529) rotate(1 184 85)" if compact else "translate(454 120) rotate(5 139 171)"
@@ -163,7 +163,7 @@ def render(login, user, repos, photo, compact=False):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{escape(login)} · Builder pass</title>
-  <desc id="desc">A printed conference-style pass with the original GitHub portrait in a clear holder.
+  <desc id="desc">A printed conference-style pass with a K monogram in a clear holder.
   Scan the reverse or open the badge to play DOOM. {len(repos)} public non-fork repositories and {commits} commit contributions over the past year.</desc>
   {DEFS}
   <clipPath id="scene"><rect width="{width}" height="{height}" rx="14"/></clipPath>
@@ -171,7 +171,7 @@ def render(login, user, repos, photo, compact=False):
     <rect width="{width}" height="{height}" fill="url(#table)"/>
     <rect width="{width}" height="{height}" fill="url(#tablecloth)"/>
     <g transform="{back_position}">{reverse(stats, compact, url)}</g>
-    <g transform="translate({fx} {fy}) rotate(-5 150 15)"><g class="settle">{front(login, photo, joined, accent)}</g></g>
+    <g transform="translate({fx} {fy}) rotate(-5 150 15)"><g class="settle">{front(login, joined, accent)}</g></g>
   </g>
 </svg>
 """
@@ -180,11 +180,10 @@ def render(login, user, repos, photo, compact=False):
 def main():
     login = sys.argv[1] if len(sys.argv) > 1 else "Kaushik2210"
     target = Path(sys.argv[2] if len(sys.argv) > 2 else "assets/badge.svg")
-    photo = common.avatar_data_uri(login)
     user = common.user_graph(login)
     repos = common.repos(login)
     for compact, path in [(False, target), (True, target.with_name(f"{target.stem}-mobile.svg"))]:
-        path.write_text(render(login, user, repos, photo, compact), encoding="utf-8")
+        path.write_text(render(login, user, repos, compact), encoding="utf-8")
         print(f"Wrote {path}")
 
 
