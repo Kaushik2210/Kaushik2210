@@ -27,7 +27,6 @@ import os
 from pathlib import Path
 
 import common
-from ink import skyline
 import sky
 import theme as t
 
@@ -55,9 +54,6 @@ def ago(td):
 def main():
     u = common.user_graph(USER)
     weeks = u["contributionsCollection"]["contributionCalendar"]["weeks"]
-    city = Path(OUT).parent / "ink" / "city.svg"
-    city.parent.mkdir(parents=True, exist_ok=True)
-    city.write_text(skyline(weeks), encoding="utf-8")
     nw = len(weeks)
     tot = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
     act = [sum(1 for d in w["contributionDays"] if d["contributionCount"]) for w in weeks]

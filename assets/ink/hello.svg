@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 48" width="132" height="48">
-<title>SAY HELLO</title>
-<path fill="#0b0b0e" stroke="#888" stroke-width=".6" d="M1 1H131V36L120 47H1Z"/>
-<path stroke="#ff3445" stroke-width="2" fill="none" d="M107 30l11-11m-10 0h10v10"/>
-<text x="12" y="29" font-family="monospace" font-weight="bold" letter-spacing=".55" font-size="14" fill="white">SAY HELLO</text>
-</svg>

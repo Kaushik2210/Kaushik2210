@@ -1,37 +1,68 @@
-<a href="https://portfolio-general-ten.vercel.app"><img src="assets/ink/cover.webp" width="100%" alt="Kaushik · BLR 2210. A metro cuts through the rain over Bengaluru. Open my portfolio."></a>
-
 <div align="center">
 
-**I’m Kaushik, a full-stack developer in Bengaluru.**<br>
-I build tools for spacecraft telemetry and AI agents. For fun, I turn photos into ASCII art.
+<img src="assets/header.svg" alt="Kaushik: full-stack developer and security tinkerer. A city skyline built from my GitHub activity under Bangalore's real sky right now, with a neon name sign that decrypts itself, fireworks over my busiest week and a metro train carrying my projects." width="100%"/>
 
-<a href="https://portfolio-general-ten.vercel.app"><img src="assets/ink/portfolio.svg" alt="Portfolio" width="132"></a> <a href="https://www.linkedin.com/in/sodagum-venkata-kaushik-3497a4248/"><img src="assets/ink/linkedin.svg" alt="LinkedIn" width="132"></a> <a href="https://github.com/Kaushik2210?tab=repositories"><img src="assets/ink/repos.svg" alt="All repositories" width="132"></a> <a href="https://github.com/Kaushik2210/Kaushik2210/issues/new?template=hello.yml"><img src="assets/ink/hello.svg" alt="Say hello in a public GitHub issue" width="132"></a>
+<sub>One building per week of my GitHub year, under Bangalore's real sky right now. Fireworks mark my busiest week, and the purple-line metro carries my projects across town. Come back at sunset.</sub>
+
+**I build security tooling and AI-era developer products, then ship them as live demos.**
+
+<a href="https://portfolio-general-ten.vercel.app">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/sodagum-venkata-kaushik-3497a4248/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://x.com/svKaushik2210">X</a> &nbsp;·&nbsp; <a href="https://github.com/Kaushik2210?tab=repositories">Repositories</a> &nbsp;·&nbsp; <a href="https://github.com/Kaushik2210/Kaushik2210/issues/new?template=hello.yml">Say hello</a>
+
+<sub><a href="#work">Work</a> &nbsp;›&nbsp; <a href="#activity">Activity</a> &nbsp;›&nbsp; <a href="#interactive">Interactive</a></sub>
+
+<sub>Try it: <a href="#work">watch my projects in action</a> &nbsp;·&nbsp; <a href="https://badger.github.io/virtual/?u=Kaushik2210">play on my badge</a> &nbsp;·&nbsp; <a href="#interactive">crack the CTF</a> &nbsp;·&nbsp; <a href="https://github.com/Kaushik2210/Kaushik2210/issues/new?template=hello.yml">say hello</a></sub>
+
+<br/>
+
+<a href="https://github.com/Kaushik2210?tab=repositories"><img src="assets/proof.svg" alt="Proof strip: live sites, repositories, commits this year, best streak and years building, all counted from the GitHub API." width="100%"/></a>
+
+<!--NOW_START-->
+**Now:** shipping [aiforge](https://github.com/Kaushik2210/aiforge) (TypeScript, pushed today). Open-source, gamified academy for becoming a production-ready AI engineer
+<!--NOW_END-->
 
 </div>
 
-## Selected projects
+<div align="center">
 
-<a href="https://github.com/Kaushik2210/ORBITAL-SENTINEL"><img src="assets/ink/orbital.webp" width="100%" alt="Chapter 01 · Orbital Sentinel. A satellite picks up a signal above Earth. Open the repository."></a>
+## Work
 
-**A satellite sends a strange reading. Is it a faulty sensor, a solar storm, or an attack?**<br>
-[Orbital Sentinel](https://github.com/Kaushik2210/ORBITAL-SENTINEL) compares possible causes using spacecraft telemetry and flags ambiguous cases for a human to review.
+<img src="assets/div-pillars.svg" alt="What I build" width="100%"/>
 
-<a href="https://github.com/Kaushik2210/Veritask"><img src="assets/ink/veritask.webp" width="100%" alt="Chapter 02 · Veritask. A robot reaches a red barrier. Open the repository."></a>
+</div>
 
-**An AI agent starts with permission. Should it keep it?**<br>
-[Veritask](https://github.com/Kaushik2210/Veritask) narrows an agent’s permissions as risk rises and records each decision in a tamper-evident log. [Explore the prototype ↗](https://kaushik2210.github.io/Veritask/)
+<table width="100%">
+<tr>
+<td width="33%" valign="top">
 
-<a href="https://github.com/Kaushik2210/GLYPHFORGE"><img src="assets/ink/glyphforge.webp" width="100%" alt="Chapter 03 · Glyphforge. A raven dissolves into characters. Open the repository."></a>
+<img src="assets/pillar-security.svg" alt="Security that shows its work" width="100%"/>
 
-**Which character draws the curve of a feather?**<br>
-[Glyphforge](https://github.com/Kaushik2210/GLYPHFORGE) matches the shapes in a photo to individual characters, then draws the entire grid in one GPU call. [Turn a photo into ASCII ↗](https://glyphforge-web.vercel.app)
+Detection systems that explain themselves. [Net-Sentinel](https://github.com/Kaushik2210/Net-Sentinel) maps attacks to MITRE ATT&CK, [ORBITAL-SENTINEL](https://github.com/Kaushik2210/ORBITAL-SENTINEL) tells cyberattacks from sensor faults in spacecraft telemetry, [Deepfake-Detector](https://github.com/Kaushik2210/Deepfake-Detector) returns calibrated probabilities instead of a verdict, and [scam-khel](https://github.com/Kaushik2210/scam-khel) shields families from digital-arrest scams.
 
-<details>
-<summary><b>Explore the project archive and animated demos</b></summary>
+</td>
+<td width="33%" valign="top">
 
-Start with [gitVisualise](https://kaushik2210.github.io/gitVisualise/) for a narrated tour of a repository or [tapwire](https://github.com/Kaushik2210/tapwire) to track repeated mistakes by coding agents.
+<img src="assets/pillar-agents.svg" alt="Tools for the AI-agent era" width="100%"/>
 
-<img src="assets/missions.svg" alt="Animated map of featured projects. Each project opens from the gallery below." width="100%">
+Guardrails and visibility for people building with agents. [tapwire](https://github.com/Kaushik2210/tapwire) turns an agent's mistakes into enforced rules and measures how often they repeat, [gitVisualise](https://github.com/Kaushik2210/gitVisualise) turns any repo into a narrated architecture tour (site, CLI and GitHub Action), and [PORTCULLIS](https://github.com/Kaushik2210/PORTCULLIS) screens LLM apps for prompt injection.
+
+</td>
+<td width="33%" valign="top">
+
+<img src="assets/pillar-products.svg" alt="Products that ship" width="100%"/>
+
+Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) is a job-search workspace that shows its evidence, [AlgoVerse](https://algoverse-lovat-seven.vercel.app) is interview prep with 635+ explained solutions, and [Overrank](https://overrank.vercel.app) runs a live campus leaderboard.
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+<img src="assets/div-builds.svg" alt="Mission select: every project, in action" width="100%"/>
+
+<img src="assets/missions.svg" alt="Mission map: a ship flies between my nine featured projects and shows a briefing for each, with its animated scene, objective and live GitHub stats." width="100%"/>
+
+</div>
 
 <!--BUILDS_START-->
 <div align="center">
@@ -100,51 +131,75 @@ Start with [gitVisualise](https://kaushik2210.github.io/gitVisualise/) for a nar
 </details>
 <!--BUILDS_END-->
 
-</details>
+<div align="center">
 
-## A year in Bengaluru
+## Activity
 
-<a href="https://github.com/Kaushik2210/Kaushik2210/blob/main/scripts/ink.py"><img src="assets/ink/city.svg" width="100%" alt="My GitHub contribution calendar as a Bengaluru skyline. Each tower is one week. Open the drawing code."></a>
+<img src="assets/div-dossier.svg" alt="Operator dossier" width="100%"/>
 
-I built this skyline from a year of GitHub activity. Taller towers mean more contributions. The red tower with the antenna marks my busiest week.
+<a href="https://github.com/Kaushik2210?tab=repositories"><picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Kaushik2210/Kaushik2210/main/assets/dossier-mobile.svg"/>
+  <img src="assets/dossier.svg" alt="Kaushik’s monogram and field notes, including repository totals, streaks and a daily contribution chart. Open the public repositories." width="100%"/>
+</picture></a>
 
-<details>
-<summary><b>See the original skyline, launch log and developer pass</b></summary>
+<sub>Each bar on the paper strip is one day of GitHub contributions over the past 60 days. Open the file to explore my public repositories.</sub>
 
-The sky follows Bengaluru’s weather and time of day. Watch the train for project names.
+<img src="assets/div-launch.svg" alt="Launch log" width="100%"/>
 
-<img src="assets/header.svg" alt="The original animated skyline with weather, project names and fireworks over the busiest week." width="100%">
+<a href="https://github.com/Kaushik2210?tab=repositories&sort=created"><img src="assets/launch.svg" alt="Launch log: every project I started in the last 12 months lifts off from a planet, launched where its month sits on the horizon. The higher it flies, the longer I kept building it; green satellites have live demos, gold ones are still under power." width="100%"/></a>
 
-<img src="assets/launch.svg" alt="Projects launched over the last twelve months. Higher orbits represent longer periods of development." width="100%">
+<sub>Every project I started this year lifts off from the planet in launch order. The higher it flies, the longer I kept building it. Green satellites reached orbit with a live demo, gold ones are still under power, and the newest one keeps relaunching.</sub>
 
-<img src="assets/dossier.svg" alt="Contribution history and repository statistics." width="100%">
+</div>
 
-<img src="assets/badge.svg" alt="Developer pass with a K monogram and a QR code." width="100%">
+<div align="center">
 
-</details>
+## Interactive
 
-## Hidden transmission
 
-There’s a three-stage puzzle in this repo. Decode the first message in Base64 and follow the trail. Solve all three stages to join the Hall of Fame.
+<img src="assets/div-badge.svg" alt="My badge" width="100%"/>
 
-<details>
-<summary><b>Open the first transmission</b></summary>
+<a href="https://badger.github.io/virtual/?u=Kaushik2210"><picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Kaushik2210/Kaushik2210/main/assets/badge-mobile.svg"/>
+  <img src="assets/badge.svg" width="100%" alt="Kaushik’s conference-style builder pass with a K monogram, woven lanyard, and a QR code. Open the playable DOOM badge."/>
+</picture></a>
+
+<sub><a href="https://badger.github.io/virtual/?u=Kaushik2210">Play DOOM on my virtual badge</a> or scan the code on the reverse.</sub>
+
+<img src="assets/div-ctf.svg" alt="Intercepted transmission" width="100%"/>
+
+**A three-stage CTF is hidden in this profile.** Crack it and you join the Hall of Fame below, automatically.
+
+<img src="assets/ctf.svg" alt="Intercepted transmission: a radio scanner locks onto a signal, and a three-stage decryption pipeline leads to a redacted KAUSHIK{...} flag, with a live count of who has cracked it." width="100%"/>
+
+</div>
 
 ```text
+STAGE 1 / 3   (base64)
 U1RBR0UgMS8zIDo6IG5pY2UsIHlvdSBkZWNvZGVkIGJhc2U2NC4gdGhlIGxhdW5jaCBsb2cgaXMgbW9yZSB0aGFuIGEgcGljdHVyZTogb3BlbiBhc3NldHMvbGF1bmNoLnN2ZyBhcyByYXcgdGV4dCBhbmQgcmVhZCBpdHMgPGRlc2M+IGVsZW1lbnQuIGl0IGlzIGhleC4=
 ```
 
-The answer looks like `KAUSHIK{...}`. **Keep the flag private.** Replace the example flag and username below with your answer and lowercase GitHub login.
+<details>
+<summary><b>Rules and how to submit</b></summary>
 
-```sh
-printf '%s' 'KAUSHIK{your_flag}:your-github-login' | sha256sum | cut -c1-12
-```
+<br/>
 
-[Submit only the 12-character proof](https://github.com/Kaushik2210/Kaushik2210/issues/new?template=ctf.yml). A GitHub Action checks it and updates the leaderboard.
+- Each stage leads to the next. The final answer is a flag shaped like `KAUSHIK{...}`.
+- **Don't post the flag.** Issues are public. Submit a *proof* bound to your login instead:
+  ```bash
+  echo -n "KAUSHIK{the_flag_you_found}:your-github-login" | sha256sum | cut -c1-12
+  ```
+  (login in lowercase, 12 hex characters out.) A leaked proof is useless to anyone else.
+- [**Submit your proof**](https://github.com/Kaushik2210/Kaushik2210/issues/new?template=ctf.yml). An Action checks it and, if it's right, adds you below within a minute.
+- No brute force needed. Everything you need is in this repo and my other repos' names.
 
 </details>
 
-### Hall of Fame
+<div align="center">
+
+**Hall of Fame**
+
+</div>
 
 <!--HOF_START-->
 | # | operator | cracked on |
@@ -152,4 +207,8 @@ printf '%s' 'KAUSHIK{your_flag}:your-github-login' | sha256sum | cut -c1-12
 | 🥇 | [@renuthomas](https://github.com/renuthomas) | 2026-10-29 |
 <!--HOF_END-->
 
-<p align="center"><a href="https://portfolio-general-ten.vercel.app">Portfolio</a> &nbsp; / &nbsp; <a href="https://x.com/svKaushik2210">X</a> &nbsp; / &nbsp; <a href="https://github.com/Kaushik2210/Kaushik2210">Profile source</a></p>
+<div align="center">
+
+<sub>Every chart on this page is generated from my GitHub data by scripts in this repo and rebuilt every six hours.</sub>
+
+</div>
