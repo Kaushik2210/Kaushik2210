@@ -86,7 +86,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**ATTESTA**](https://github.com/Kaushik2210/ATTESTA---AI-powered-SOC-) | `TypeScript` | Multi-tenant Autonomous SOC platform with reproducible, re-adjudicable verdicts — a deterministic… |
 | [**SCRB Crime Intelligence Analytics**](https://github.com/Kaushik2210/SCRB-Crime-Intelligence-Analytics-Platform) | `JavaScript` | An AI-driven crime analytics and visualization platform for the Karnataka State Police State Crime Records… |
 | [**SafeRoute**](https://github.com/Kaushik2210/SafeRoute) | `JavaScript` | Safe-route app for women's safety, built with React and Vite. |
-| [**SafePath**](https://github.com/Kaushik2210/SafePath) | `TypeScript` | Safe-path detector for women's safety, built in Google AI Studio with Firebase and TypeScript. |
 
 **Web & product experiments**
 
@@ -109,14 +108,15 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
-| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
-| [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
+| [**CYBERHEIST**](https://github.com/Kaushik2210/CYBERHEIST) · [live](https://pypi.org/project/cyberheist/) | `Python` | ASCII cyberpunk puzzle game for the terminal: firewalls, ciphers, network maps, a daily challenge and an… |
 | [**gpu-session**](https://github.com/Kaushik2210/gpu-session) | `Python` | Run my CUDA benchmarks on a borrowed NVIDIA GPU: instructions and one script |
 | [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
+| [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
+| [**dharapulse**](https://github.com/Kaushik2210/dharapulse) · [live](https://dharapulse.vercel.app) | `Python` | Corridor-aware ground-motion alerts for Indian rail, metro, highway and dam corridors from NISAR and… |
+| [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**coverage-planner**](https://github.com/Kaushik2210/coverage-planner) | `Python` | Find radio dead zones with ray tracing and choose rooftops for new base stations |
 | [**rt-channel-dataset**](https://github.com/Kaushik2210/rt-channel-dataset) | `Python` | Ray-traced radio channel dataset generator (Sionna RT) with a PyTorch loader |
 | [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
-| [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
 | [**Python_ETE**](https://github.com/Kaushik2210/Python_ETE) | `Python` | Student Performance Analytics and Management System |
 | [**mcp-doctor**](https://github.com/Kaushik2210/mcp-doctor) | `Python` | Lint an MCP server: prompt-injection patterns, token cost, schema mistakes, and stdout noise that breaks the… |
 | [**contrib-compass**](https://github.com/Kaushik2210/contrib-compass) | `Python` | Check whether a GitHub issue is really open for you before you start on it (GO / CAUTION / SKIP). |
