@@ -107,10 +107,10 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**llr-precision**](https://github.com/Kaushik2210/llr-precision) | `Python` | How many bits do QAM demapper LLRs need before an LDPC decoder loses block error rate? CPU study: fp16… |
 | [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
 | [**CYBERHEIST**](https://github.com/Kaushik2210/CYBERHEIST) · [live](https://pypi.org/project/cyberheist/) | `Python` | ASCII cyberpunk puzzle game for the terminal: firewalls, ciphers, network maps, a daily challenge and an… |
-| [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**gpu-session**](https://github.com/Kaushik2210/gpu-session) | `Python` | Run my CUDA benchmarks on a borrowed NVIDIA GPU: instructions and one script |
 | [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
 | [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
