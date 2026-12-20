@@ -1,4 +1,5 @@
 """Shared GitHub data helpers (stdlib only)."""
+import base64
 import json
 import os
 import urllib.request
@@ -20,10 +21,16 @@ def _req(url, data=None):
         return f.read()
 
 
-# Self-contained artwork shared by the pass and contribution record.
-MONOGRAM = """<rect width="240" height="240" fill="#090909"/>
-<circle cx="159" cy="83" r="65" fill="#ed0012"/>
-<path fill="white" d="M45 31H86V103L146 31H194L126 112L197 207H143L95 141L86 152V207H45Z"/>"""
+def avatar_data_uri(login):
+    request = urllib.request.Request(
+        f"https://github.com/{login}.png?size=640", headers={"User-Agent": "profile-gen"}
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        raw = response.read()
+        mime = response.headers.get_content_type()
+    if mime not in {"image/jpeg", "image/png", "image/webp", "image/gif"}:
+        raise ValueError(f"Unexpected avatar format: {mime}")
+    return f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"
 
 
 def user_graph(login):

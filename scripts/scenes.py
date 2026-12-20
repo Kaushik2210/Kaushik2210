@@ -208,9 +208,39 @@ def algoverse():
     return "".join(o)
 
 
+def dharapulse():
+    """A satellite sweeps the corridor, fringes bloom where the ground is sinking, the train is warned in time."""
+    cyc = 8.0
+    o = [f'<path d="M0 116 L{W} 116" stroke="{t.HAIRLINE}" stroke-width="5"/>',
+         f'<path d="M0 116 L{W} 116" stroke="{t.TEXT3}" stroke-width="1" stroke-dasharray="3 7"/>']
+    # satellite crossing overhead, radar beam pulsing down
+    o.append(f'<g><animateTransform attributeName="transform" type="translate" values="-40 0;{W + 40} 0" dur="{cyc}s" repeatCount="indefinite"/>'
+             f'<rect x="-7" y="18" width="14" height="10" rx="2" fill="{t.RAISED}" stroke="{t.A2}"/>'
+             f'<rect x="-25" y="20" width="16" height="6" fill="{t.A2}" opacity=".6"/><rect x="9" y="20" width="16" height="6" fill="{t.A2}" opacity=".6"/>'
+             f'<path d="M0 30 L-22 108 L22 108 Z" fill="{t.A2}" opacity=".10">{_blink(".04;.18;.04", 1.2)}</path></g>')
+    # interferogram fringes bloom over the sinking patch
+    cx = 236
+    for k, (rx, col) in enumerate([(54, t.RINGS[0]), (40, t.RINGS[1]), (27, t.RINGS[2]), (14, t.A3)]):
+        a = .34 + k * .03
+        o.append(f'<ellipse cx="{cx}" cy="104" rx="{rx}" ry="{rx * .38:.1f}" fill="none" stroke="{col}" stroke-width="2.2" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;{a:.2f};{a + .08:.2f};.92;1" dur="{cyc}s" repeatCount="indefinite"/></ellipse>')
+    # the train rolls in and brakes before the zone
+    o.append(f'<g><animateTransform attributeName="transform" type="translate" values="-90 0;60 0;118 0;118 0;-90 0" keyTimes="0;.3;.55;.95;1" dur="{cyc}s" repeatCount="indefinite"/>'
+             f'<rect x="0" y="100" width="34" height="12" rx="3" fill="{t.A1}"/><rect x="36" y="100" width="34" height="12" rx="3" fill="{t.A1}" opacity=".8"/>'
+             f'<rect x="4" y="103" width="6" height="4" fill="{t.CANVAS}"/><rect x="14" y="103" width="6" height="4" fill="{t.CANVAS}"/>'
+             f'<rect x="40" y="103" width="6" height="4" fill="{t.CANVAS}"/><rect x="50" y="103" width="6" height="4" fill="{t.CANVAS}"/></g>')
+    o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.53;.92;1" dur="{cyc}s" repeatCount="indefinite"/>'
+             f'<rect x="270" y="48" width="122" height="34" rx="5" fill="{t.SURFACE}" stroke="{RED}"/>'
+             + _txt(278, 61, "-14 mm/yr · km 42", RED, 9.5, extra=' font-weight="700"')
+             + _txt(278, 75, "slow order issued", t.TEXT2, 9) + "</g>")
+    o.append(_txt(8, 140, "NISAR · InSAR fringes", t.TEXT3, 9))
+    return "".join(o)
+
+
 SCENES = {"net-sentinel": net_sentinel, "orbital-sentinel": orbital_sentinel, "scam-khel": scam_khel,
           "deepfake-detector": deepfake_detector, "intentguard": intentguard, "tapwire": tapwire,
-          "gitvisualise": gitvisualise, "hireos": hireos, "algoverse": algoverse}
+          "gitvisualise": gitvisualise, "hireos": hireos, "algoverse": algoverse,
+          "veritask": intentguard, "dharapulse": dharapulse}
 
 
 def scene(name):
@@ -228,6 +258,8 @@ TICKER = {
     "tapwire": "mistake captured · turned into rule #15 · enforced on the next run · same mistake twice: never",
     "gitvisualise": "clone repo · parse every file · draw the architecture · narrate the tour · onboarding in minutes",
     "hireos": "parse résumé · match skills to the role · cite evidence for every claim · fit 92% · nothing invented",
+    "veritask": "read_file → ALLOW · rm -rf / → DENY · send_email → ALLOW · exfil keys → DENY · incidents today: 0",
+    "dharapulse": "NISAR pass 118 · fringes on rail km 42 · -14 mm/yr · not a seasonal swing · slow order to the corridor",
     "algoverse": "compare · swap · compare · swap · watch the algorithm think · sorted ✓ · next up: quicksort",
 }
 

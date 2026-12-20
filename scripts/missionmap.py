@@ -32,6 +32,8 @@ OBJ = {
     "tapwire": "Make the coding agent stop repeating the same mistake.",
     "gitvisualise": "Turn any repository into a narrated architecture tour.",
     "hireos": "Land the job with materials that never invent a word.",
+    "veritask": "Let the AI agent work, and block every action it was never asked to take.",
+    "dharapulse": "Spot the sinking ground under the railway before the train gets there.",
     "algoverse": "Watch algorithms think, then walk into the interview ready.",
 }
 
@@ -55,17 +57,18 @@ def when(s):
 def main():
     cfg = json.load(open(os.path.join(HERE, "..", "data", "projects.json"), encoding="utf-8"))
     repos = {r["name"]: r for r in common.repos(USER)}
-    ms = [(f, repos[f["repo"]]) for f in cfg["featured"] if f["repo"] in repos][:9]
+    ms = [(f, repos[f["repo"]]) for f in cfg["featured"] if f["repo"] in repos][:10]
     n = len(ms)
     rnd = random.Random(7)
 
     # serpentine route: three rows, alternating direction, gently jittered
     pts = []
     for i in range(n):
-        row, col = divmod(i, 3)
+        cols = max(3, -(-n // 3))
+        row, col = divmod(i, cols)
         if row % 2:
-            col = 2 - col
-        pts.append((80 + col * 175 + rnd.uniform(-14, 14), 104 + row * 82 + rnd.uniform(-8, 8)))
+            col = cols - 1 - col
+        pts.append((80 + col * (350 / (cols - 1)) + rnd.uniform(-14, 14), 104 + row * 82 + rnd.uniform(-8, 8)))
     loop = pts + [pts[0]]
     seg = [math.dist(loop[i], loop[i + 1]) for i in range(n)]
     total = sum(seg)

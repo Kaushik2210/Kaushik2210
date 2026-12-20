@@ -314,6 +314,9 @@ def shelf(groups, names, path):
     open(path, "w", encoding="utf-8").write("".join(o))
 
 
+WORDS = {6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+
 def main():
     cfg = json.load(open(CONFIG, encoding="utf-8"))
     repos = {r["name"]: r for r in common.repos(USER)}
@@ -358,7 +361,7 @@ def main():
         if members:
             shown += len(members)
             sections.append(f"**{title}**\n\n| Build | Stack | What it is |\n|:--|:--|:--|\n" + "\n".join(row(r) for r in members))
-    caption = ("<sub>Nine missions, each acting out what the project does, with its own live log. Tap a card to open the live demo or the repository; "
+    caption = (f"<sub>{WORDS.get(len(cells), len(cells))} missions, each acting out what the project does, with its own live log. Tap a card to open the live demo or the repository; "
                "language, stars and last push update automatically.</sub>")
     shelf(shelves, names, os.path.join(ASSETS, "shelf.svg"))
     block = ('<div align="center">\n\n' + " ".join(cells) + f"\n\n{caption}\n\n"

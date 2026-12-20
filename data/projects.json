@@ -1,9 +1,14 @@
 {
   "featured": [
     {
-      "repo": "Net-Sentinel",
+      "repo": "Veritask",
       "category": "security",
-      "blurb": "Explainable network digital twin: detects threats, reconstructs attacks and maps them to MITRE ATT&CK from Zeek and Suricata telemetry."
+      "blurb": "Intent-aware, behavioural runtime authorization for autonomous AI agents: every tool call is checked against what the agent was asked to do."
+    },
+    {
+      "repo": "gitVisualise",
+      "category": "devtool",
+      "blurb": "Paste a GitHub link, get an interactive, narrated architecture tour. Website, CLI and GitHub Action."
     },
     {
       "repo": "ORBITAL-SENTINEL",
@@ -21,19 +26,14 @@
       "blurb": "Synthetic-media detection that returns calibrated probabilities and visual evidence, never a binary verdict."
     },
     {
-      "repo": "IntentGuard",
+      "repo": "Net-Sentinel",
       "category": "security",
-      "blurb": "Intent-aware, behavioural runtime authorization for autonomous AI agents."
+      "blurb": "Explainable network digital twin: detects threats, reconstructs attacks and maps them to MITRE ATT&CK from Zeek and Suricata telemetry."
     },
     {
       "repo": "tapwire",
       "category": "devtool",
       "blurb": "Turns every mistake an AI coding agent makes into a permanent, enforced rule, and measures how often it repeats."
-    },
-    {
-      "repo": "gitVisualise",
-      "category": "devtool",
-      "blurb": "Paste a GitHub link, get an interactive, narrated architecture tour. Website, CLI and GitHub Action."
     },
     {
       "repo": "HireOS",
@@ -46,9 +46,9 @@
       "blurb": "Data-structure visualisation and interview prep: 25 modules, 13 pattern guides and 635+ explained LeetCode solutions."
     },
     {
-      "repo": "Ember-Line",
+      "repo": "dharapulse",
       "category": "product",
-      "blurb": "One consistent record of wildfire: a harmonized MODIS + VIIRS active-fire calendar with uncertainty, built for NASA Space Apps 2026."
+      "blurb": "Corridor-aware ground-motion alerts for Indian rail, metro and highways, read from satellite radar (NISAR) interferometry."
     }
   ],
   "exclude_more": [
