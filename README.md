@@ -146,9 +146,9 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 <img src="assets/div-launch.svg" alt="Launch log" width="100%"/>
 
-<a href="https://github.com/Kaushik2210?tab=repositories&sort=created"><img src="assets/launch.svg" alt="Launch log: every project I started in the last 12 months lifts off from a planet, launched where its month sits on the horizon. The higher it flies, the longer I kept building it; green satellites have live demos, gold ones are still under power." width="100%"/></a>
+<a href="https://github.com/Kaushik2210?tab=repositories&sort=created"><img src="assets/launch.svg" alt="Launch log: a split-flap mission board where the letters of my newest launches flap into place, showing launch date, stack, days of work and status (in orbit with a live demo, burning, or parked), beside a launch pad where my newest project counts down and lifts off, over a 12-month timeline of every launch." width="100%"/></a>
 
-<sub>Every project I started this year lifts off from the planet in launch order. The higher it flies, the longer I kept building it. Green satellites reached orbit with a live demo, gold ones are still under power, and the newest one keeps relaunching.</sub>
+<sub>Mission manifest: my newest launches flap onto the board with their date, stack, days of work and status. Green is in orbit with a live demo, gold is still burning. The newest project counts down and lifts off on the pad, and every launch this year is a tick on the timeline below.</sub>
 
 </div>
 
