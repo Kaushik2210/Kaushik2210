@@ -14,7 +14,7 @@
 
 <br/>
 
-<a href="https://github.com/Kaushik2210?tab=repositories"><img src="assets/proof.svg" alt="Proof strip: live sites, repositories, commits this year, best streak and years building, all counted from the GitHub API." width="100%"/></a>
+<a href="https://github.com/Kaushik2210?tab=repositories"><img src="assets/proof.svg" alt="Proof strip as a retro game screen: my level is my years on GitHub, the score is commits in the last 12 months, coins are live sites, items are repositories and the combo is my best streak, all counted from the GitHub API. A pixel coder runs through a night skyline, jumping code blocks and collecting coins." width="100%"/></a>
 
 <!--NOW_START-->
 **Now:** shipping [aiforge](https://github.com/Kaushik2210/aiforge) (TypeScript, pushed today). Open-source, gamified academy for becoming a production-ready AI engineer
