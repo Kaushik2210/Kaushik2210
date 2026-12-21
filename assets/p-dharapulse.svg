@@ -25,7 +25,7 @@ text{font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,'Helvet
 <text x="20" y="225" font-size="12" fill="#aab1c2">Corridor-aware ground-motion alerts for Indian rail, metro</text>
 <text x="20" y="241" font-size="12" fill="#aab1c2">and highways, read from satellite radar (NISAR)</text>
 <text x="20" y="257" font-size="12" fill="#aab1c2">interferometry.</text>
-<circle cx="26" cy="307" r="4" fill="#5eead4"/><text x="38" y="311" font-size="11" fill="#aab1c2">Python<tspan fill="#8089a0">  &#183;  &#9733; 0  &#183;  pushed today</tspan></text>
+<circle cx="26" cy="307" r="4" fill="#5eead4"/><text x="38" y="311" font-size="11" fill="#aab1c2">Python<tspan fill="#8089a0">  &#183;  &#9733; 0  &#183;  pushed yesterday</tspan></text>
 </g>
 <rect x=".5" y=".5" width="404" height="323" rx="16" fill="none" stroke="url(#bdr)" stroke-width="1.2"/>
 <rect x="1" y="1" width="403" height="322" rx="16" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-dasharray="80 1343" opacity=".9"><animate attributeName="stroke-dashoffset" from="53" to="-1370" dur="9s" repeatCount="indefinite"/></rect>
