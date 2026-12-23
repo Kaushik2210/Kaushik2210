@@ -85,7 +85,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 | [**PORTCULLIS**](https://github.com/Kaushik2210/PORTCULLIS) | `Python` | Adversarial prompt injection detection gateway for LLM applications |
 | [**ATTESTA**](https://github.com/Kaushik2210/ATTESTA---AI-powered-SOC-) | `TypeScript` | Multi-tenant Autonomous SOC platform with reproducible, re-adjudicable verdicts — a deterministic… |
 | [**SCRB Crime Intelligence Analytics**](https://github.com/Kaushik2210/SCRB-Crime-Intelligence-Analytics-Platform) | `JavaScript` | An AI-driven crime analytics and visualization platform for the Karnataka State Police State Crime Records… |
-| [**SafeRoute**](https://github.com/Kaushik2210/SafeRoute) | `JavaScript` | Safe-route app for women's safety, built with React and Vite. |
 
 **Web & product experiments**
 
@@ -108,11 +107,12 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
+| [**homebrew-cyberheist**](https://github.com/Kaushik2210/homebrew-cyberheist) · [live](https://github.com/Kaushik2210/CYBERHEIST) | `Ruby` | Homebrew tap for CYBERHEIST, a terminal puzzle game |
+| [**CYBERHEIST**](https://github.com/Kaushik2210/CYBERHEIST) · [live](https://kaushik2210.github.io/CYBERHEIST/) | `Python` | ASCII cyberpunk puzzle game for the terminal: firewalls, ciphers, network maps, a daily challenge and an… |
 | [**densify**](https://github.com/Kaushik2210/densify) · [live](https://kaushik2210.github.io/densify/) | `Rust` | Shrink photos and videos to the smallest size that keeps their content. Rust core, web app and CLI. |
-| [**CYBERHEIST**](https://github.com/Kaushik2210/CYBERHEIST) · [live](https://pypi.org/project/cyberheist/) | `Python` | ASCII cyberpunk puzzle game for the terminal: firewalls, ciphers, network maps, a daily challenge and an… |
 | [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**llr-precision**](https://github.com/Kaushik2210/llr-precision) | `Python` | How many bits do QAM demapper LLRs need before an LDPC decoder loses block error rate? CPU study: fp16… |
-| [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
 | [**gpu-session**](https://github.com/Kaushik2210/gpu-session) | `Python` | Run my CUDA benchmarks on a borrowed NVIDIA GPU: instructions and one script |
 | [**cuda-demapper**](https://github.com/Kaushik2210/cuda-demapper) | `Python` | CUDA soft QAM demapper in Numba, validated in the CUDA simulator, with notes on NVIDIA cuPHY's demapper |
 | [**scheduler-playground**](https://github.com/Kaushik2210/scheduler-playground) | `Python` | 5G MAC scheduler playground: round robin, max C/I, proportional fair and a learned scheduler, compared on… |
