@@ -16,6 +16,8 @@
 
 <a href="https://github.com/Kaushik2210?tab=repositories"><img src="assets/proof.svg" alt="Proof strip as a retro game screen: my level is my years on GitHub, the score is commits in the last 12 months, coins are live sites, items are repositories and the combo is my best streak, all counted from the GitHub API. A pixel coder runs through a night skyline, jumping code blocks and collecting coins." width="100%"/></a>
 
+<a href="https://github.com/pulls?q=is%3Apr+author%3AKaushik2210+is%3Amerged"><img src="assets/prs.svg" alt="My pull requests as a git graph: the merged count rolls up beside the split of merged, in-review and closed PRs. Branches fork off a main line for every project outside my account that merged my work, such as NSA Ghidra and Google Research, with one commit per merged PR, and merge back with a pulsing node. Below, the projects where my open PRs are waiting for review." width="100%"/></a>
+
 <!--NOW_START-->
 **Now:** shipping [aiforge](https://github.com/Kaushik2210/aiforge) (TypeScript, pushed today). Open-source, gamified academy for becoming a production-ready AI engineer
 <!--NOW_END-->
