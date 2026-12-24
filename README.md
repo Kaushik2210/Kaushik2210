@@ -168,11 +168,11 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 <sub><a href="https://badger.github.io/virtual/?u=Kaushik2210">Play DOOM on my virtual badge</a> or scan the code on the reverse.</sub>
 
-<img src="assets/div-ctf.svg" alt="Intercepted transmission" width="100%"/>
+<img src="assets/div-ctf.svg" alt="The vault" width="100%"/>
 
 **A three-stage CTF is hidden in this profile.** Crack it and you join the Hall of Fame below, automatically.
 
-<img src="assets/ctf.svg" alt="Intercepted transmission: a radio scanner locks onto a signal, and a three-stage decryption pipeline leads to a redacted KAUSHIK{...} flag, with a live count of who has cracked it." width="100%"/>
+<img src="assets/ctf.svg" alt="The vault: a vault door with three combination locks while a terminal types a break-in. Lock 1 spins and clicks open, lock 2 jams, lock 3 only rattles, the handle won't turn and ACCESS DENIED is stamped across the door. The KAUSHIK{...} flag behind it stays redacted, with a live count of who has cracked it." width="100%"/>
 
 </div>
 
