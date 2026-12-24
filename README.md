@@ -73,7 +73,7 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 <sub>Ten missions, each acting out what the project does, with its own live log. Tap a card to open the live demo or the repository; language, stars and last push update automatically.</sub>
 
-<img src="assets/shelf.svg" alt="More builds: 30 more projects as game cartridges on shelves, coloured by language, with a light on the ones that have a live demo." width="100%"/>
+<img src="assets/shelf.svg" alt="More builds: 30 more projects as game cartridges on shelves, coloured by language, with a light on the ones that have a live demo. An arcade corner picks a cartridge, loads it into a console and shows its title screen on a CRT, beside a high-score table ranked by stars." width="100%"/>
 
 </div>
 

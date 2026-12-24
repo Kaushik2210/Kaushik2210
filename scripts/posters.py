@@ -246,10 +246,16 @@ def poster(cfg, r, now, idx=1):
 
 
 
-def shelf(groups, names, path):
-    """assets/shelf.svg: every other build as a game cartridge on a shelf, one shelf per group.
-    Cartridges drop in on load, a selector hops between them, and live ones carry a green LED."""
-    CW, CH, GAP, X0 = 98, 66, 10, 30
+def shelf(groups, names, path, descs=None):
+    """assets/shelf.svg: every other build as a cartridge in a game library, with an arcade corner.
+
+    Right: the cartridges on shelves, one shelf per group, coloured by language; live ones carry
+    a green LED. Left: a CRT and a console. On a loop the selector picks a cartridge, it lifts off
+    the shelf, flies into the console, the screen crackles with static, then shows that build's
+    title screen. Under it, a HIGH SCORES table ranks these builds by stars. Pure SMIL."""
+    descs = descs or {}
+    WW = W * 2 + 20
+    CW, CH, GAP, X0 = 68, 52, 8, 268
     rows = [(title, members) for title, members in groups if members]
     total = sum(len(m) for _, m in rows)
     per_row = 7
@@ -257,60 +263,172 @@ def shelf(groups, names, path):
     for title, members in rows:
         for k in range(0, len(members), per_row):
             lines.append((title if k == 0 else "", members[k:k + per_row]))
-    RH = CH + 46
-    Hs = 64 + len(lines) * RH + 12
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W * 2 + 20} {Hs}" width="{W * 2 + 20}" height="{Hs}" role="img" '
-         f'aria-label="{escape(f"More builds: {total} more projects shown as game cartridges on shelves, grouped as " + ", ".join(t_ for t_, _ in rows) + ".")}">',
+    RH = CH + 34
+    Hs = max(64 + len(lines) * RH + 14, 470)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WW} {Hs}" width="{WW}" height="{Hs}" role="img" '
+         f'aria-label="{escape(f"More builds: {total} more projects as game cartridges on shelves, grouped as " + ", ".join(t_ for t_, _ in rows) + ". An arcade corner loads them one by one into a console and shows each title screen, beside a high-score table of stars.")}">',
          "<title>More builds</title>",
-         t.defs(f'<clipPath id="card"><rect width="{W * 2 + 20}" height="{Hs}" rx="16"/></clipPath>'
+         t.defs(f'<clipPath id="card"><rect width="{WW}" height="{Hs}" rx="16"/></clipPath>'
+                '<clipPath id="tv"><rect x="30" y="76" width="200" height="146" rx="14"/></clipPath>'
+                '<clipPath id="slot"><rect x="70" y="0" width="120" height="263"/></clipPath>'
                 '<linearGradient id="shine2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-                f'<linearGradient id="plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t.HAIRLINE}"/><stop offset="1" stop-color="{t.CANVAS}"/></linearGradient>'),
-         '<g clip-path="url(#card)">', f'<rect width="{W * 2 + 20}" height="{Hs}" fill="{t.SURFACE}"/>',
-         f'<text x="{X0}" y="38" class="mono" font-size="12" font-weight="700" letter-spacing="2" fill="{t.TEXT}">GAME LIBRARY</text>'
-         f'<text x="{X0 + 128}" y="38" class="mono" font-size="11" fill="{t.TEXT3}">{total} more builds · colour = language · <tspan fill="{t.GREEN}">●</tspan> = live demo</text>']
-    spots, k = [], 0
+                f'<linearGradient id="plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t.HAIRLINE}"/><stop offset="1" stop-color="{t.CANVAS}"/></linearGradient>'
+                '<radialGradient id="crt" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#16233f"/><stop offset="1" stop-color="#05070d"/></radialGradient>'
+                '<radialGradient id="vign" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>'
+                '<pattern id="scan2" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".35"/></pattern>'
+                '<filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3">'
+                '<animate attributeName="seed" values="1;2;3;4;5;6" dur=".3s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feColorMatrix type="saturate" values="0"/></filter>'),
+         '<g clip-path="url(#card)">', f'<rect width="{WW}" height="{Hs}" fill="{t.SURFACE}"/>',
+         f'<text x="30" y="38" class="mono" font-size="12" font-weight="700" letter-spacing="2" fill="{t.TEXT}">GAME LIBRARY</text>'
+         f'<text x="158" y="38" class="mono" font-size="11" fill="{t.TEXT3}">{total} more builds · colour = language · <tspan fill="{t.GREEN}">●</tspan> = live demo</text>',
+         f'<line x1="252" y1="58" x2="252" y2="{Hs - 18}" stroke="{t.HAIRLINE}" stroke-dasharray="2 4"/>']
+
+    # ---------------- shelves ----------------
+    spots, carts = [], []
+    k = 0
     for li, (title, members) in enumerate(lines):
-        y0 = 64 + li * RH
+        y0 = 58 + li * RH
         if title:
             o.append(f'<text x="{X0}" y="{y0 + 12}" class="label" style="fill:{t.A3}">{escape(title.upper())}</text>')
-        cy = y0 + 22
+        cy = y0 + 20
         for j, r in enumerate(members):
             x = X0 + j * (CW + GAP)
             lang = r["language"] or "Other"
             lc = t.lang_color(lang if lang in t.LANG else "Other")
-            name = names.get(r["name"]) or r["name"].strip("-_")
-            name = name if len(name) <= 14 else name[:13] + "…"
+            full = names.get(r["name"]) or r["name"].strip("-_")
+            name = full if len(full) <= 11 else full[:10] + "…"
             live = bool(r.get("homepage"))
-            d = .15 + k * .06
-            o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".3s" begin="{d:.2f}s" fill="freeze"/>'
-                     f'<animateTransform attributeName="transform" type="translate" values="0 -26;0 3;0 0" keyTimes="0;.7;1" dur=".5s" begin="{d:.2f}s" fill="freeze"/>'
-                     f'<path d="M{x + 6} {cy} H{x + CW - 6} Q{x + CW} {cy} {x + CW} {cy + 6} V{cy + CH} H{x} V{cy + 6} Q{x} {cy} {x + 6} {cy} Z" fill="{t.RAISED}" stroke="{t.HAIRLINE}"/>'
-                     f'<rect x="{x + CW / 2 - 14}" y="{cy}" width="28" height="5" rx="2" fill="{t.CANVAS}"/>'
-                     f'<rect x="{x + 7}" y="{cy + 10}" width="{CW - 14}" height="36" rx="4" fill="{lc}"/>'
-                     f'<rect x="{x + 7}" y="{cy + 10}" width="{CW - 14}" height="36" rx="4" fill="url(#shine2)"/>'
-                     f'<rect x="{x + 11}" y="{cy + 14}" width="{CW - 22}" height="15" rx="2" fill="{t.CANVAS}" fill-opacity=".78"/>'
-                     f'<text x="{x + CW / 2}" y="{cy + 25}" class="mono" font-size="8.6" font-weight="700" fill="{t.TEXT}" text-anchor="middle">{escape(name)}</text>'
-                     f'<text x="{x + CW / 2}" y="{cy + 41}" class="mono" font-size="8" font-weight="700" fill="{t.CANVAS}" text-anchor="middle">{escape(lang.upper()[:12])}</text>'
-                     + "".join(f'<rect x="{x + 12 + g * 7}" y="{cy + CH - 12}" width="4" height="8" rx="1" fill="{t.HAIRLINE}"/>' for g in range(4))
-                     + (f'<circle cx="{x + CW - 12}" cy="{cy + CH - 8}" r="3" fill="{t.GREEN}"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" begin="{k * .1:.1f}s" repeatCount="indefinite"/></circle>' if live else "")
-                     + f'<title>{escape(r["name"])}: {escape((r.get("description") or "")[:120])}</title></g>')
-            spots.append((x, cy, name))
+            body = (f'<path d="M5 0 H{CW - 5} Q{CW} 0 {CW} 5 V{CH} H0 V5 Q0 0 5 0 Z" fill="{t.RAISED}" stroke="{t.HAIRLINE}"/>'
+                    f'<rect x="{CW / 2 - 11}" y="0" width="22" height="4" rx="2" fill="{t.CANVAS}"/>'
+                    f'<rect x="6" y="8" width="{CW - 12}" height="28" rx="3" fill="{lc}"/><rect x="6" y="8" width="{CW - 12}" height="28" rx="3" fill="url(#shine2)"/>'
+                    f'<rect x="9" y="11" width="{CW - 18}" height="12" rx="2" fill="{t.CANVAS}" fill-opacity=".8"/>'
+                    f'<text x="{CW / 2}" y="20" class="mono" font-size="7.2" font-weight="700" fill="{t.TEXT}" text-anchor="middle">{escape(name)}</text>'
+                    f'<text x="{CW / 2}" y="32" class="mono" font-size="6.6" font-weight="700" fill="{t.CANVAS}" text-anchor="middle">{escape(lang.upper()[:11])}</text>'
+                    + "".join(f'<rect x="{10 + g * 6}" y="{CH - 10}" width="3.4" height="7" rx="1" fill="{t.HAIRLINE}"/>' for g in range(4))
+                    + (f'<circle cx="{CW - 10}" cy="{CH - 7}" r="2.6" fill="{t.GREEN}"/>' if live else ""))
+            carts.append(dict(r=r, x=x, y=cy, body=body, name=full, lang=lang, lc=lc, live=live, k=k))
+            spots.append((x, cy))
             k += 1
-        o.append(f'<rect x="{X0 - 12}" y="{cy + CH}" width="{(W * 2 + 20) - 2 * X0 + 24}" height="8" rx="2" fill="url(#plank)"/>'
-                 f'<rect x="{X0 - 12}" y="{cy + CH}" width="{(W * 2 + 20) - 2 * X0 + 24}" height="1" fill="{t.A1}" opacity=".35"/>')
-    # selector: hops from cartridge to cartridge, like browsing a library
-    if spots:
-        hop = 1.1
-        dur = hop * len(spots)
-        xs = ";".join(f"{x - 5} {y - 5}" for x, y, _ in spots)
-        kt = ";".join(f"{i / len(spots):.4f}" for i in range(len(spots)))
-        o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{xs}" keyTimes="{kt}" calcMode="discrete" dur="{dur:.1f}s" begin="{.4 + k * .06:.1f}s" repeatCount="indefinite"/>'
-                 f'<rect width="{CW + 10}" height="{CH + 10}" rx="9" fill="none" stroke="{t.A3}" stroke-width="2">'
-                 f'<animate attributeName="stroke-opacity" values="1;.4;1" dur=".55s" repeatCount="indefinite"/></rect>'
+        o.append(f'<rect x="{X0 - 10}" y="{cy + CH}" width="{WW - X0 - 8}" height="7" rx="2" fill="url(#plank)"/>'
+                 f'<rect x="{X0 - 10}" y="{cy + CH}" width="{WW - X0 - 8}" height="1" fill="{t.A1}" opacity=".35"/>')
+
+    # which cartridges get played: live demos first, then the rest, at most 10
+    picks = sorted(carts, key=lambda c: (not c["live"], -(c["r"].get("stargazers_count") or 0), c["k"]))[:10]
+    P = 3.2
+    C = P * len(picks) if picks else 1
+    f = lambda x: f"{x / C:.4f}"
+    slot_of = {c["k"]: i for i, c in enumerate(picks)}
+
+    for c in carts:
+        x, y = c["x"], c["y"]
+        hide = ""
+        if c["k"] in slot_of:
+            t0 = slot_of[c["k"]] * P
+            hide = (f'<animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;{f(t0 + .1)};{f(t0 + .12)};{f(t0 + P - .15)};{f(t0 + P - .1)};1" dur="{C:.1f}s" begin="1.2s" repeatCount="indefinite"/>')
+        d = .1 + c["k"] * .04
+        o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".3s" begin="{d:.2f}s" fill="freeze"/>'
+                 f'<g transform="translate({x} {y})"><g>{hide}{c["body"]}</g></g>'
+                 f'<title>{escape(c["r"]["name"])}: {escape((c["r"].get("description") or "")[:120])}</title></g>')
+
+    # selector frame jumps to the cartridge being picked
+    if picks:
+        xs = ";".join(f"{c['x'] - 4} {c['y'] - 4}" for c in picks)
+        kt = ";".join(f(i * P) for i in range(len(picks)))
+        o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{xs}" keyTimes="{kt}" calcMode="discrete" dur="{C:.1f}s" begin="1.2s" repeatCount="indefinite"/>'
+                 f'<rect width="{CW + 8}" height="{CH + 8}" rx="8" fill="none" stroke="{t.A3}" stroke-width="2"><animate attributeName="stroke-opacity" values="1;.4;1" dur=".55s" repeatCount="indefinite"/></rect>'
                  f'<path d="M{CW / 2 - 4} -8 L{CW / 2 + 5} -8 L{CW / 2 + .5} -2 Z" fill="{t.A3}"/></g>')
-    o.append(f'<text x="{W * 2 + 20 - X0}" y="38" class="mono" font-size="11" font-weight="700" fill="{t.A3}" text-anchor="end">▶ open the list below for links'
+
+    # ---------------- the arcade corner: CRT + console ----------------
+    o.append(f'<text x="30" y="66" class="mono" font-size="9" letter-spacing="1.6" fill="{t.TEXT3}">NOW PLAYING</text>')
+    o.append(f'<rect x="20" y="70" width="220" height="160" rx="20" fill="#1c212b" stroke="#2f3644" stroke-width="2"/>'
+             f'<rect x="30" y="76" width="200" height="146" rx="14" fill="url(#crt)"/>')
+    tvx, tvy = 130, 149
+    screens = []
+    for i, c in enumerate(picks):
+        t0 = i * P
+        vis = f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{f(t0 + 1.05)};{f(t0 + 1.06)};{f(t0 + P - .05)};{f(t0 + P - .04)};1" dur="{C:.1f}s" begin="1.2s" repeatCount="indefinite"/>'
+        nm = wrap(c["name"], 15, 2)
+        ds = wrap(re.sub(r"\s+", " ", (descs.get(c["r"]["name"]) or c["r"].get("description") or "")), 34, 2)
+        stars = c["r"].get("stargazers_count") or 0
+        g = [f'<g opacity="0">{vis}']
+        for q in range(14):  # pixel stars on the title screen
+            rr = random.Random(c["k"] * 31 + q)
+            g.append(f'<rect x="{34 + rr.uniform(0, 190):.0f}" y="{80 + rr.uniform(0, 136):.0f}" width="1.6" height="1.6" fill="#fff" opacity="{rr.uniform(.2, .7):.2f}"/>')
+        g.append(f'<rect x="44" y="88" width="{len(c["lang"]) * 5.6 + 14:.0f}" height="13" rx="6.5" fill="{c["lc"]}"/>'
+                 f'<text x="51" y="97.5" class="mono" font-size="7.5" font-weight="700" fill="{t.CANVAS}">{escape(c["lang"].upper())}</text>')
+        if c["live"]:
+            g.append(f'<text x="216" y="98" class="mono" font-size="7.5" font-weight="700" fill="{t.GREEN}" text-anchor="end">● LIVE</text>')
+        for li_, ln in enumerate(nm):
+            g.append(f'<text x="{tvx}" y="{128 + li_ * 19 - (9 if len(nm) == 1 else 0)}" font-size="17" font-weight="800" fill="{c["lc"]}" text-anchor="middle" dx="1.5" dy="1.5" opacity=".7">{escape(ln)}</text>'
+                     f'<text x="{tvx}" y="{128 + li_ * 19 - (9 if len(nm) == 1 else 0)}" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">{escape(ln)}</text>')
+        for li_, ln in enumerate(ds):
+            g.append(f'<text x="{tvx}" y="{165 + li_ * 11}" font-size="8" fill="#b8c4dc" text-anchor="middle">{escape(ln)}</text>')
+        g.append(f'<text x="{tvx}" y="206" class="mono" font-size="8.5" font-weight="700" fill="{t.A3}" text-anchor="middle">PRESS START'
+                 f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur=".9s" repeatCount="indefinite"/></text>'
+                 f'<text x="222" y="214" class="mono" font-size="7" fill="#8b97b0" text-anchor="end">★ {stars}</text></g>')
+        screens.append("".join(g))
+    # static between games
+    sv, sk = ["0"], ["0"]
+    for i in range(len(picks)):
+        t0 = i * P
+        sv += ["0", "1", "1", "0"]
+        sk += [f(t0 + .7), f(t0 + .71), f(t0 + 1.05), f(t0 + 1.06)]
+    sv.append("0"); sk.append("1")
+    o.append(f'<g clip-path="url(#tv)">' + "".join(screens)
+             + f'<rect x="30" y="76" width="200" height="146" filter="url(#noise)" opacity="0"><animate attributeName="opacity" values="{";".join(sv)}" keyTimes="{";".join(sk)}" dur="{C:.1f}s" begin="1.2s" repeatCount="indefinite"/></rect>'
+             f'<rect x="30" y="76" width="200" height="146" fill="url(#scan2)"/><rect x="30" y="76" width="200" height="146" fill="url(#vign)"/>'
+             f'<rect x="30" y="76" width="200" height="40" fill="#fff" opacity=".04"/></g>')
+    # console
+    o.append(f'<rect x="56" y="238" width="148" height="44" rx="10" fill="#252b37" stroke="#343c4c" stroke-width="1.5"/>'
+             f'<rect x="88" y="242" width="84" height="8" rx="3" fill="#0b0e14"/>'
+             f'<rect x="68" y="262" width="22" height="8" rx="4" fill="#3a4252"/><text x="79" y="278" class="mono" font-size="5.5" fill="{t.TEXT3}" text-anchor="middle">POWER</text>'
+             f'<circle cx="190" cy="266" r="3" fill="{t.BEACON[0]}"><animate attributeName="opacity" values="1;.35;1" dur="1.4s" repeatCount="indefinite"/></circle>'
+             f'<text x="130" y="272" class="mono" font-size="7.5" font-weight="700" letter-spacing="2" fill="{t.TEXT3}" text-anchor="middle">K-2210</text>')
+    # the flying cartridge: off the shelf, over to the console, down into the slot
+    fly = []
+    for i, c in enumerate(picks):
+        t0 = i * P
+        sx, sy = c["x"], c["y"]
+        ex, ey = 130 - CW / 2, 186
+        fly.append(f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{f(t0 + .1)};{f(t0 + .11)};{f(t0 + 1.0)};{f(t0 + 1.01)};1" dur="{C:.1f}s" begin="1.2s" repeatCount="indefinite"/>'
+                   f'<animateTransform attributeName="transform" type="translate" values="{sx} {sy};{sx} {sy};{sx} {sy - 14};{ex} {ey - 20};{ex} {ey + 40};{ex} {ey + 40}" '
+                   f'keyTimes="0;{f(t0 + .1)};{f(t0 + .3)};{f(t0 + .7)};{f(t0 + 1.0)};1" dur="{C:.1f}s" begin="1.2s" repeatCount="indefinite"/>{c["body"]}</g>')
+    # the flight path goes over the TV, then the cart sinks into the slot (clipped at the slot mouth)
+    o.append('<g>' + "".join(fly) + '</g>')
+    o.append(f'<rect x="56" y="250" width="148" height="32" rx="8" fill="#252b37"/>'
+             f'<rect x="68" y="262" width="22" height="8" rx="4" fill="#3a4252"/><text x="79" y="278" class="mono" font-size="5.5" fill="{t.TEXT3}" text-anchor="middle">POWER</text>'
+             f'<circle cx="190" cy="266" r="3" fill="{t.BEACON[0]}"><animate attributeName="opacity" values="1;.35;1" dur="1.4s" repeatCount="indefinite"/></circle>'
+             f'<text x="130" y="272" class="mono" font-size="7.5" font-weight="700" letter-spacing="2" fill="{t.TEXT3}" text-anchor="middle">K-2210</text>')
+
+    # ---------------- high scores: these builds ranked by stars ----------------
+    score = lambda c: (c["r"].get("stargazers_count") or 0) * 1000 + (c["r"].get("size") or 0)
+    hs = sorted(carts, key=lambda c: (-score(c), c["k"]))[:8]
+    hy = 306
+    o.append(f'<text x="130" y="{hy}" class="mono" font-size="10" font-weight="800" letter-spacing="3" fill="{t.A3}" text-anchor="middle">HIGH SCORES'
+             '<animate attributeName="fill" values="#f2cc60;#ff7b72;#79c0ff;#7ee787;#f2cc60" dur="2.4s" repeatCount="indefinite"/></text>')
+    for i, c in enumerate(hs):
+        y = hy + 26 + i * 19
+        nm = c["name"] if len(c["name"]) <= 14 else c["name"][:13] + "…"
+        rank = ["1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH"][i]
+        col = [t.A3, "#c9d1d9", "#d29a6b"][i] if i < 3 else t.TEXT2
+        o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".2s" begin="{1.5 + i * .25:.2f}s" fill="freeze"/>'
+                 f'<text x="34" y="{y}" class="mono" font-size="9.5" font-weight="700" fill="{col}">{rank}</text>'
+                 f'<text x="66" y="{y}" class="mono" font-size="9.5" fill="{t.TEXT}">{escape(nm)}</text>'
+                 f'<text x="226" y="{y}" class="mono" font-size="9.5" font-weight="700" fill="{col}" text-anchor="end">{score(c):07d}</text></g>')
+    o.append(f'<text x="130" y="{hy + 12}" class="mono" font-size="7" fill="{t.TEXT3}" text-anchor="middle">score = stars × 1000 + KB of code</text>')
+    gy = hy + 26 + 8 * 19 + 22  # a gamepad whose buttons take turns lighting up
+    o.append(f'<g transform="translate(130 {gy})"><path d="M-62 -14 Q-70 -16 -74 -6 L-82 20 Q-84 30 -74 30 Q-66 30 -60 20 L-52 10 H52 L60 20 Q66 30 74 30 Q84 30 82 20 L74 -6 Q70 -16 62 -14 Z" fill="#252b37" stroke="#343c4c" stroke-width="1.5"/>'
+             f'<rect x="-58" y="-2" width="22" height="7" rx="1.5" fill="#0b0e14"/><rect x="-50.5" y="-9.5" width="7" height="22" rx="1.5" fill="#0b0e14"/>'
+             f'<rect x="-12" y="0" width="10" height="4" rx="2" fill="#3a4252"/><rect x="2" y="0" width="10" height="4" rx="2" fill="#3a4252"/>'
+             + "".join(f'<circle cx="{bx}" cy="{by}" r="5.5" fill="{bc}" opacity=".35"><animate attributeName="opacity" values=".35;1;.35;.35" keyTimes="0;.1;.25;1" dur="1.6s" begin="{bi * .4:.1f}s" repeatCount="indefinite"/></circle>'
+                       for bi, (bx, by, bc) in enumerate(((44, -6, t.BEACON[0]), (56, 2, t.A3), (44, 10, t.GREEN), (32, 2, t.A1))))
+             + '</g>')
+    o.append(f'<text x="130" y="{gy + 52}" class="mono" font-size="8" fill="{t.TEXT3}" text-anchor="middle">INSERT ★ TO CONTINUE'
+             '<animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></text>')
+
+    o.append(f'<text x="{WW - 30}" y="38" class="mono" font-size="11" font-weight="700" fill="{t.A3}" text-anchor="end">▶ open the list below for links'
              '<animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></text>')
-    o += ["</g>", t.card_border(W * 2 + 20, Hs, 16), "</svg>"]
+    o += ["</g>", t.card_border(WW, Hs, 16), "</svg>"]
     open(path, "w", encoding="utf-8").write("".join(o))
 
 
@@ -363,9 +481,9 @@ def main():
             sections.append(f"**{title}**\n\n| Build | Stack | What it is |\n|:--|:--|:--|\n" + "\n".join(row(r) for r in members))
     caption = (f"<sub>{WORDS.get(len(cells), len(cells))} missions, each acting out what the project does, with its own live log. Tap a card to open the live demo or the repository; "
                "language, stars and last push update automatically.</sub>")
-    shelf(shelves, names, os.path.join(ASSETS, "shelf.svg"))
+    shelf(shelves, names, os.path.join(ASSETS, "shelf.svg"), descs)
     block = ('<div align="center">\n\n' + " ".join(cells) + f"\n\n{caption}\n\n"
-             f'<img src="assets/shelf.svg" alt="More builds: {shown} more projects as game cartridges on shelves, coloured by language, with a light on the ones that have a live demo." width="100%"/>\n\n</div>\n\n'
+             f'<img src="assets/shelf.svg" alt="More builds: {shown} more projects as game cartridges on shelves, coloured by language, with a light on the ones that have a live demo. An arcade corner picks a cartridge, loads it into a console and shows its title screen on a CRT, beside a high-score table ranked by stars." width="100%"/>\n\n</div>\n\n'
              f"<details>\n<summary><b>Open the game library: {shown} more builds, with links</b></summary>\n\n" + "\n\n".join(sections) + "\n\n</details>")
     text = open(README, encoding="utf-8").read()
     a, b = text.index(START) + len(START), text.index(END)
