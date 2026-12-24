@@ -11,6 +11,7 @@
   Namma Metro               = a purple-line train whose carriages carry my featured projects
   fireworks                 = over the tallest tower: my busiest week of the year
   satellite                 = a slow pass overhead (a nod to ORBITAL-SENTINEL)
+  drone show                = 40 drones over the city draw </>, a shield, a git merge and a heart
   the name                  = decrypts itself from noise every few seconds
 
 The skyline grows toward "now": quiet early weeks are low, recent weeks are towers.
@@ -49,6 +50,73 @@ def chronotype(hist):
 def ago(td):
     h = td.total_seconds() / 3600
     return "just now" if h < 1 else f"{int(h)}h ago" if h < 24 else f"{int(h // 24)}d ago"
+
+
+def _sample(polys, n):
+    """n points spread evenly along a set of polylines."""
+    segs = [(a, b) for pl in polys for a, b in zip(pl, pl[1:])]
+    lens = [math.dist(a, b) for a, b in segs]
+    tot = sum(lens)
+    pts = []
+    for k in range(n):
+        d = tot * (k + .5) / n
+        for (a, b), l in zip(segs, lens):
+            if d <= l:
+                f = d / l
+                pts.append((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f))
+                break
+            d -= l
+    return pts
+
+
+def _circle(cx, cy, r, m=14):
+    return [(cx + r * math.cos(2 * math.pi * k / m), cy + r * math.sin(2 * math.pi * k / m)) for k in range(m + 1)]
+
+
+def drone_show(cx, cy, rnd, n=40):
+    code = [[(-28, -24), (-52, 0), (-28, 24)], [(10, -30), (-10, 30)], [(28, -24), (52, 0), (28, 24)]]
+    bottom = [(34 * math.cos(a), 2 + 36 * math.sin(a)) for a in [math.pi * k / 10 for k in range(11)]]
+    shield = [[(0, -38), (34, -27), (34, 2)] + bottom + [(-34, -27), (0, -38)]]
+    curve = [(-25 + 41 * f, -16 + 26 * f * f) for f in [k / 8 for k in range(9)]]
+    merge = [_circle(-25, -27, 9), _circle(-25, 27, 9), _circle(25, 10, 9), [(-25, -18), (-25, 18)], curve]
+    heart = [[(2.5 * 16 * math.sin(a) ** 3, -2.5 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) - 4)
+              for a in [2 * math.pi * k / 40 for k in range(41)]]]
+    scatter = [(rnd.uniform(-80, 80), rnd.uniform(-46, 46)) for _ in range(n)]
+    forms = [scatter, _sample(code, n), _sample(shield, n), _sample(merge, n), _sample(heart, n)]
+    cols = ["#dfe6ff", t.A1, t.GREEN, "#a371f7", t.BEACON[0]]
+    labels = [None, "&lt;/&gt; ship code", "shield · security", "git merge · open source", "made in Bengaluru"]
+    move, hold = 1.4, 2.4
+    cyc = len(forms) * (move + hold)
+    kt, spl = [], []
+    for f in range(len(forms)):
+        a = f * (move + hold)
+        kt += [a / cyc, (a + move) / cyc]
+    kt.append(1.0)
+    kts = ";".join(f"{x:.4f}" for x in kt)
+    splines = ";".join([".45 0 .25 1", "0 0 1 1"] * len(forms))
+    o = [f'<g opacity=".95">']
+    for i in range(n):
+        seq = []
+        for f in range(len(forms)):
+            prev = forms[f - 1][i] if f else forms[-1][i]
+            seq += [prev, forms[f][i]]
+        seq.append(forms[-1][i])
+        vals = ";".join(f"{cx + x * 1.2:.1f} {cy + y * 1.2:.1f}" for x, y in seq)
+        cv = []
+        for f in range(len(forms)):
+            cv += [cols[f - 1] if f else cols[-1], cols[f]]
+        cv.append(cols[-1])
+        o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{vals}" keyTimes="{kts}" calcMode="spline" keySplines="{splines}" dur="{cyc}s" repeatCount="indefinite"/>'
+                 f'<circle r="5" fill="#fff" opacity=".14"/><circle r="2.1" fill="#fff"><animate attributeName="fill" values="{";".join(cv)}" keyTimes="{kts}" dur="{cyc}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="1;.55;1" dur="{rnd.uniform(1.2, 2.4):.1f}s" begin="-{rnd.uniform(0, 2):.1f}s" repeatCount="indefinite"/></circle></g>')
+    for f, lab in enumerate(labels):
+        if not lab:
+            continue
+        a, b = (f * (move + hold) + move) / cyc, ((f + 1) * (move + hold)) / cyc
+        o.append(f'<text x="{cx}" y="{cy + 68}" class="mono" font-size="9.5" letter-spacing="1.2" text-anchor="middle" fill="{cols[f]}" opacity="0">{lab}'
+                 f'<animate attributeName="opacity" values="0;0;.9;.9;0;0" keyTimes="0;{a:.4f};{a + .02:.4f};{b - .03:.4f};{b:.4f};1" dur="{cyc}s" repeatCount="indefinite"/></text>')
+    o.append("</g>")
+    return "".join(o)
 
 
 def main():
@@ -140,6 +208,9 @@ def main():
     o.append(f'<g><animateTransform attributeName="transform" type="translate" values="-20 120;{W + 20} 18;{W + 20} 18" keyTimes="0;.75;1" dur="40s" begin="-6s" repeatCount="indefinite"/>'
              f'<rect x="-2" y="-1.5" width="4" height="3" fill="#dfe6ff"/><rect x="-8" y="-.8" width="5" height="1.6" fill="{t.A1}"/><rect x="3" y="-.8" width="5" height="1.6" fill="{t.A1}"/>'
              f'<circle r="1.2" cx="0" cy="-3" fill="{t.BEACON[0]}"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></circle></g>')
+
+    # a drone light show over the city
+    o.append(drone_show(605, 100, random.Random(42)))
 
     # ---------------- the city (one group, reused for the reflection) ----------------
     c = [f'<g id="city">']
