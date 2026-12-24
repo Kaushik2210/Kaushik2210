@@ -163,7 +163,7 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 <a href="https://badger.github.io/virtual/?u=Kaushik2210"><picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Kaushik2210/Kaushik2210/main/assets/badge-mobile.svg"/>
-  <img src="assets/badge.svg" width="100%" alt="Kaushik’s conference-style builder pass with a K monogram, woven lanyard, and a QR code. Open the playable DOOM badge."/>
+  <img src="assets/badge.svg" width="100%" alt="Kaushik’s conference-style builder pass with my photo and a shimmering holographic VERIFIED seal, swaying on a woven lanyard as light glints across the holder. Beside it, a laser scans the QR code to the playable DOOM badge and stamps SCAN OK. A steaming coffee and stickers sit on the desk, one showing how many of my pull requests were merged."/>
 </picture></a>
 
 <sub><a href="https://badger.github.io/virtual/?u=Kaushik2210">Play DOOM on my virtual badge</a> or scan the code on the reverse.</sub>
