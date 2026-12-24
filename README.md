@@ -168,7 +168,7 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 <sub><a href="https://badger.github.io/virtual/?u=Kaushik2210">Play DOOM on my virtual badge</a> or scan the code on the reverse.</sub>
 
-<img src="assets/div-ctf.svg" alt="The vault" width="100%"/>
+<img src="assets/div-ctf.svg" alt="Station 06: The vault" width="100%"/>
 
 **A three-stage CTF is hidden in this profile.** Crack it and you join the Hall of Fame below, automatically.
 
