@@ -109,9 +109,9 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**densify**](https://github.com/Kaushik2210/densify) · [live](https://kaushik2210.github.io/densify/) | `Rust` | Shrink photos and videos to the smallest size that keeps their content. Rust core, web app and CLI. |
 | [**CYBERHEIST**](https://github.com/Kaushik2210/CYBERHEIST) · [live](https://kaushik2210.github.io/CYBERHEIST/) | `Python` | ASCII cyberpunk puzzle game for the terminal: firewalls, ciphers, network maps, a daily challenge and an… |
 | [**homebrew-cyberheist**](https://github.com/Kaushik2210/homebrew-cyberheist) · [live](https://github.com/Kaushik2210/CYBERHEIST) | `Ruby` | Homebrew tap for CYBERHEIST, a terminal puzzle game |
-| [**densify**](https://github.com/Kaushik2210/densify) · [live](https://kaushik2210.github.io/densify/) | `Rust` | Shrink photos and videos to the smallest size that keeps their content. Rust core, web app and CLI. |
 | [**aiforge**](https://github.com/Kaushik2210/aiforge) | `Python` | Open-source, gamified academy for becoming a production-ready AI engineer |
 | [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**llr-precision**](https://github.com/Kaushik2210/llr-precision) | `Python` | How many bits do QAM demapper LLRs need before an LDPC decoder loses block error rate? CPU study: fp16… |
