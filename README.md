@@ -86,7 +86,6 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 |:--|:--|:--|
 | [**PORTCULLIS**](https://github.com/Kaushik2210/PORTCULLIS) | `Python` | Adversarial prompt injection detection gateway for LLM applications |
 | [**ATTESTA**](https://github.com/Kaushik2210/ATTESTA---AI-powered-SOC-) | `TypeScript` | Multi-tenant Autonomous SOC platform with reproducible, re-adjudicable verdicts — a deterministic… |
-| [**SCRB Crime Intelligence Analytics**](https://github.com/Kaushik2210/SCRB-Crime-Intelligence-Analytics-Platform) | `JavaScript` | An AI-driven crime analytics and visualization platform for the Karnataka State Police State Crime Records… |
 
 **Web & product experiments**
 
@@ -109,6 +108,7 @@ Things people can open and use today. [HireOS](https://hireos-beryl.vercel.app) 
 
 | Build | Stack | What it is |
 |:--|:--|:--|
+| [**logsmelt**](https://github.com/Kaushik2210/logsmelt) | `Rust` | Turns security logs into OCSF events. Rust core, Python API. |
 | [**densify**](https://github.com/Kaushik2210/densify) · [live](https://kaushik2210.github.io/densify/) | `Rust` | Shrink photos and videos to the smallest size that keeps their content. Rust core, web app and CLI. |
 | [**AlgoAscend**](https://github.com/Kaushik2210/AlgoAscend) · [live](https://algoascend.vercel.app) | `TypeScript` | Interactive algorithm lessons, visual traces, and coding practice in C, Python, and Java. |
 | [**CYBERHEIST**](https://github.com/Kaushik2210/CYBERHEIST) · [live](https://kaushik2210.github.io/CYBERHEIST/) | `Python` | ASCII cyberpunk puzzle game for the terminal: firewalls, ciphers, network maps, a daily challenge and an… |
